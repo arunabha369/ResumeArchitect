@@ -1,0 +1,305 @@
+.split-view {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.editor-pane {
+  background-color: white;
+  width: 450px;
+  /* Fixed width sidebar */
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color);
+  box-shadow: none;
+  /* Removed shadow for cleaner look */
+  padding: 1.5rem;
+  overflow-y: auto;
+  height: 100%;
+  border-radius: 0;
+  /* Remove radius for sidebar feel */
+}
+
+.preview-pane {
+  flex: 1;
+  background-color: #f3f3f3;
+  /* Light grey background for preview area */
+  border-radius: 0;
+  padding: 3rem;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  position: relative;
+}
+
+.preview-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Preview Paper Styles - A4 Ratio */
+.resume-paper {
+  background-color: white;
+  width: 210mm;
+  min-height: 297mm;
+  /* Ensure padding doesn't break dimensions if using border-box on * */
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  /* Deeper shadow for "floating" effect */
+  transform-origin: top center;
+  margin-bottom: 3rem;
+  /* Space at bottom for scrolling */
+}
+
+@media (max-width: 1200px) {
+  .preview-pane {
+    padding: 1rem;
+    align-items: flex-start;
+    /* Ensure top is visible */
+  }
+
+  .resume-paper {
+    width: 100%;
+    min-height: auto;
+    aspect-ratio: 210/297;
+    height: auto;
+    transform: none;
+    /* Disable scaling logic if any */
+  }
+}
+
+/* Base styles overridden by templates above */
+.resume-header {
+  margin-bottom: 2rem;
+}
+
+.resume-name {
+  margin: 0;
+}
+
+.resume-title {
+  margin: 5px 0;
+}
+
+.resume-contact {
+  display: flex;
+  gap: 10px;
+}
+
+/* Resume Sections */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-transform: uppercase;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+
+.item-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.item-date {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-style: italic;
+}
+
+.item-subtitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.item-description {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+  margin-top: 0;
+  white-space: pre-wrap;
+}
+
+.resume-item {
+  margin-bottom: 1rem;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  line-height: 1.6;
+}
+
+.skill-item {
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+/* Dynamic Resume Styles */
+.resume-paper {
+  /* Dynamic Variables are set inline in JS */
+  color: var(--text-color, #1f2937);
+  padding: var(--margin, 20mm) !important;
+  font-family: var(--body-font, 'Inter'), sans-serif;
+  line-height: var(--line-height, 1.5);
+  font-size: var(--font-size, 10pt);
+}
+
+.resume-paper h1,
+.resume-paper h2,
+.resume-paper h3,
+.resume-paper h4 {
+  font-family: var(--heading-font, 'Inter'), sans-serif;
+  color: var(--heading-color, #1f2937);
+}
+
+.resume-paper .section-title {
+  color: var(--primary-color, #2563eb);
+  border-bottom-color: var(--border-color, #e5e7eb);
+}
+
+/* Templates Framework */
+.resume-header {
+  margin-bottom: 2rem;
+}
+
+.resume-name {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.resume-title {
+  margin: 0.5rem 0;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.9em;
+  margin-top: 0.75rem;
+  opacity: 0.75;
+}
+
+/* Template: Modern */
+.template-modern .resume-header {
+  text-align: left;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 2.5rem;
+}
+
+.template-modern .resume-name {
+  color: var(--primary-color);
+  font-size: 3.5em;
+  /* Scaled with base size */
+}
+
+.template-modern .resume-title {
+  font-size: 1.25em;
+  color: var(--text-color);
+}
+
+.template-modern .resume-contact {
+  justify-content: flex-start;
+  padding-left: 2px;
+}
+
+.template-modern .section-title {
+  font-size: 1em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-color);
+  border-bottom: 2px solid var(--primary-color);
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.25rem;
+}
+
+/* Template: Classic */
+.template-classic .resume-header {
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+
+.template-classic .resume-name {
+  font-size: 2.5em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.template-classic .resume-title {
+  font-size: 1.1em;
+  font-weight: 400;
+  font-style: italic;
+  font-family: serif;
+  /* Enforce serif for contrast if font not set */
+}
+
+.template-classic .resume-contact {
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.template-classic .section-title {
+  text-align: center;
+  font-size: 1.2em;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+  color: var(--text-color);
+  letter-spacing: 0.1em;
+}
+
+/* Template: Minimal */
+.template-minimal .resume-header {
+  text-align: left;
+  margin-bottom: 3rem;
+  border-left: 4px solid var(--text-color);
+  padding-left: 1.5rem;
+}
+
+.template-minimal .resume-name {
+  font-size: 2.25em;
+  font-weight: 900;
+}
+
+.template-minimal .resume-title {
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.25rem;
+}
+
+.template-minimal .section-title {
+  font-size: 0.85em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary, #6b7280);
+  border-bottom: none;
+  margin-bottom: 0.75rem;
+}
